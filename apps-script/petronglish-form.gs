@@ -122,3 +122,21 @@ function updateAgreementLinks() {
   });
   Logger.log("Agreement links updated.");
 }
+
+function fixLinksNow() {
+  var ids = [
+    "1WmHbpR8fXaidKqDvjwsoEqGiL0e41CFRHIWScdNkBwA",  // newer form
+    "1oRp9FmzJnxMPT6GUqUMy-Ox-QK3n1H3SMgWj2araDJc"   // first form
+  ];
+  var U = "https://petronglish-web.github.io/petronglish-landing/agreement/";
+  ids.forEach(function (id) {
+    var n = 0;
+    FormApp.openById(id).getItems(FormApp.ItemType.CHECKBOX).forEach(function (it) {
+      it.asCheckboxItem().setHelpText(
+        "Please read the agreement before you tick the box. English: " + U +
+        "\nيرجى قراءة الاتفاقية قبل وضع العلامة. العربية: " + U + "#ar");
+      n++;
+    });
+    Logger.log(id + ": updated " + n + " checkbox question(s)");
+  });
+}
