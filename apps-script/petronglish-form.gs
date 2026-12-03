@@ -10,7 +10,7 @@ var WA_NUMBER = "";  // international format, digits only, e.g. "213XXXXXXXXX"
 var WA_MESSAGE_EN = "Hello Petronglish, I have just registered and I would like to arrange payment.";
 var WA_MESSAGE_AR = "السلام عليكم، سجّلت للتو في Petronglish وأودّ ترتيب الدفع.";
 
-var AGREEMENT_URL = "https://YOUR-DOMAIN/agreement/";  // set to your deployed agreement page before running
+var AGREEMENT_URL = "https://petronglish-web.github.io/petronglish-landing/agreement/";
 var AGREEMENT_VERSION = "1.0";  // change this whenever the agreement text changes
 
 function confirmationText_() {
@@ -106,7 +106,19 @@ function addAgreementCheckbox() {
 }
 
 function checkAgreementUrl_() {
-  if (AGREEMENT_URL.indexOf("YOUR-DOMAIN") !== -1) {
-    throw new Error("Set AGREEMENT_URL at the top of the script to your deployed agreement page first.");
-  }
+  if (AGREEMENT_URL.indexOf("YOUR-DOMAIN") !== -1) throw new Error("Set AGREEMENT_URL first.");
+}
+
+/** Run once: rewrites the agreement links in the existing form's checkbox help text. */
+function updateAgreementLinks() {
+  var id = PropertiesService.getScriptProperties().getProperty("FORM_ID");
+  if (!id) throw new Error("Run createForm() first.");
+  FormApp.openById(id).getItems(FormApp.ItemType.CHECKBOX).forEach(function (it) {
+    var c = it.asCheckboxItem();
+    if (c.getTitle().indexOf("Enrollment Agreement") === 0) {
+      c.setHelpText("Please read the agreement before you tick the box. English: " + AGREEMENT_URL +
+        "\nيرجى قراءة الاتفاقية قبل وضع العلامة. العربية: " + AGREEMENT_URL + "#ar");
+    }
+  });
+  Logger.log("Agreement links updated.");
 }
